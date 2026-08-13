@@ -1,0 +1,15 @@
+# Core deep learning stack.
+# NOTE on torch/torchvision: install these FIRST and separately using the
+# command for your platform from https://pytorch.org/get-started/locally/
+# so you get the right CUDA build (or CPU-only build). Example commands are
+# in the README. Once torch is installed, install the rest of this file.
+torchmetrics>=1.0
+torch-fidelity>=0.3.0     # required by torchmetrics' FrechetInceptionDistance
+tqdm>=4.65
+matplotlib>=3.7
+numpy>=1.24
+scipy>=1.10
+Pillow>=9.5
+jupyter
+notebook
+ipykernel
