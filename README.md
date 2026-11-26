@@ -198,28 +198,25 @@ flowchart TD
 ## Project Structure
 
 ```text
-project/
-├── requirements.txt
+conditional-gen-captcha/
 ├── README.md
+├── LICENSE
+├── CAPTCHA_Generative_Models_Report.pdf
+├── requirements.txt
+├── data/MNIST/
 └── starter/
     ├── 00_data_preparation.ipynb
     ├── 01_cGAN_training.ipynb
     ├── 02_diffusion_training.ipynb
     ├── 03_evaluation.ipynb
-    ├── generate_captcha.py          # Standout 3: multi-digit CAPTCHA CLI/script
+    ├── generate_captcha.py
     ├── data_utils/
-    │   └── dataloader.py
     ├── model/
-    │   ├── cgan.py
-    │   └── diffusion.py
     ├── training/
-    │   ├── train_cgan.py
-    │   └── train_diffusion.py
     └── utils/
-        ├── checkpoint.py
-        ├── metrics.py                # FID + downstream classifier helpers
-        └── visualize.py
 ```
+
+Scripts inside `starter/` access data from `../data/MNIST` and store artifacts in `../checkpoints/`.
 
 Running any notebook or script creates `../data` (MNIST cache) and `../checkpoints` (saved model weights) as siblings of `starter/`.
 
@@ -301,8 +298,8 @@ pip install -r requirements.txt
 Launch Jupyter **from inside `starter/`** — the notebooks use relative imports (`model.cgan`, `utils.checkpoint`, …) and relative paths (`../data`, `../checkpoints`):
 
 ```bash
-cd project/starter
-jupyter notebook      # or: jupyter lab
+cd starter
+jupyter notebook # or: jupyter lab
 ```
 
 Run the notebooks in order:
@@ -374,4 +371,4 @@ To shrink this: reduce diffusion `epochs` (e.g. 40 → 12–15), reduce `timeste
 
 ---
 
-*Full narrative report — Executive Summary, Value Statement, and detailed analysis — is available in `captcha_generative_models_report.pdf`.*
+Full narrative report — Executive Summary, Value Statement, and detailed analysis — is available in **[Report](CAPTCHA_Generative_Models_Report.pdf)**
